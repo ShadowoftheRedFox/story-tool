@@ -1,6 +1,6 @@
 <div class="home-header">
-    <p i18n>{{stories().length}} {{stories.length <=1 ? "story" :"stories"}} stored {{storageContextDisplay()}}</p>
-            <button (click)="createStory()"><app-icon name="add" />New story</button>
+    <p i18n>{{stories().length}} {{stories.length <1 ? "story" :"stories"}} stored {{storageContextDisplay()}}</p>
+            <button (click)="createStory()"><mat-icon>add</mat-icon>New story</button>
 </div>
 
 <div class="stories-preview">

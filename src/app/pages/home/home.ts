@@ -1,12 +1,12 @@
 import { AfterViewInit, Component, inject, signal, WritableSignal } from '@angular/core';
-import { Storage, StorageContext } from '../../../services/storage';
-import { IStory } from '../../../templates/data';
 import { DATE_PIPE_DEFAULT_OPTIONS } from '@angular/common';
-import { Icon } from '../../components/icon/icon';
-import { StoryPreview } from '../../components/story-preview/story-preview';
+import { StoryPreview } from '../../features/stories/story-preview/story-preview';
+import { MatIcon } from '@angular/material/icon';
+import { IStory } from '../../core/models/data';
+import { Storage, StorageContext } from '../../core/services/storage';
 
 @Component({
-    imports: [Icon, StoryPreview],
+    imports: [StoryPreview, MatIcon],
     selector: 'app-home',
     styleUrl: './home.css',
     templateUrl: './home.html',

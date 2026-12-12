@@ -1,11 +1,11 @@
 import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Storage } from '../../../services/storage';
-import { IStory } from '../../../templates/data';
-import { add_title_suffix } from '../../app.routes';
 import { Title } from '@angular/platform-browser';
 import { DATE_PIPE_DEFAULT_OPTIONS, DatePipe } from '@angular/common';
-import { TextEditor } from '../../components/text-editor/text-editor';
+import { TextEditor } from '../../editor/text-editor/text-editor';
+import { IStory } from '../../../core/models/data';
+import { Storage } from '../../../core/services/storage';
+import { add_title_suffix } from '../../../app.routes';
 
 @Component({
     imports: [DatePipe, TextEditor],

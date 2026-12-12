@@ -1,5 +1,5 @@
 import { EventEmitter, Service } from '@angular/core';
-import { IStory } from '../templates/data';
+import { IStory } from '../models/data';
 
 enum StorageKey {
     STORY = 'story',

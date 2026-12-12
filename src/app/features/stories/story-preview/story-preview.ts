@@ -1,13 +1,13 @@
 import { Component, inject, Input } from '@angular/core';
-import { IStory } from '../../../templates/data';
 import { DatePipe } from '@angular/common';
-import { CardItem } from '../card-item/card-item';
-import { Storage } from '../../../services/storage';
-import { ReadMore } from '../read-more/read-more';
-import { TextEditor } from '../text-editor/text-editor';
+import { TextEditor } from '../../editor/text-editor/text-editor';
+import { ReadMore } from '../../../shared/components/read-more/read-more';
+import { IStory } from '../../../core/models/data';
+import { Storage } from '../../../core/services/storage';
+import { CardItem } from '../../../shared/components/card-item/card-item';
 
 @Component({
-    imports: [DatePipe, CardItem, ReadMore, TextEditor],
+    imports: [DatePipe, ReadMore, TextEditor, CardItem],
     selector: 'app-story-preview',
     styleUrl: './story-preview.css',
     templateUrl: './story-preview.html',

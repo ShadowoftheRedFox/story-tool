@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
-import { Story } from './pages/story/story';
 import { Error, ErrorType } from './pages/error/error';
+import { Story } from './features/stories/story/story';
 
 export const SITE_NAME = 'Story tool';
 const SUFFIX = ' - ' + SITE_NAME;
