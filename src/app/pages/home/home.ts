@@ -3,7 +3,7 @@ import { DATE_PIPE_DEFAULT_OPTIONS } from '@angular/common';
 import { StoryPreview } from '../../features/stories/story-preview/story-preview';
 import { MatIcon } from '@angular/material/icon';
 import { IStory } from '../../core/models/data';
-import { Storage, StorageContext } from '../../core/services/storage';
+import { StorageService, StorageContext } from '../../core/services/storage';
 
 @Component({
     imports: [StoryPreview, MatIcon],
@@ -13,7 +13,7 @@ import { Storage, StorageContext } from '../../core/services/storage';
     providers: [{ provide: DATE_PIPE_DEFAULT_OPTIONS, useValue: { dateFormat: 'shortDate' } }],
 })
 export class Home implements AfterViewInit {
-    private storage: Storage = inject(Storage);
+    private storage: StorageService = inject(StorageService);
 
     public stories: WritableSignal<IStory[]> = signal<IStory[]>([]);
 

@@ -1,14 +1,25 @@
-<app-card-item [is_deletable]="true" [is_editable]="true" [options]="{edit_link:['story', story.id]}"
-    (delete)="deleteStory()">
-    <div class="story-preview">
-        <h1 class="story-name">{{story.name}}</h1>
-        <div class="story-description">
-            <app-read-more>
-                <app-text-editor [show_editor]="false" [show_comment]="false" [show_symbols]="false">
-                    <p [innerText]="story.description"></p>
-                </app-text-editor>
-            </app-read-more>
-        </div>
-        <p class="story-date">{{story.updated_date | date}}</p>
-    </div>
-</app-card-item>
+<div class="card-item story-preview">
+    <mat-card appearance="outlined">
+        <mat-card-header>
+            <mat-card-title class="story-name">{{story.name}}</mat-card-title>
+            <mat-card-subtitle></mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+            <div class="story-description">
+                <app-read-more>
+                    <app-text-editor [show_editor]="false" [show_comment]="false" [show_symbols]="false">
+                        <p [innerText]="story.description"></p>
+                    </app-text-editor>
+                </app-read-more>
+            </div>
+        </mat-card-content>
+        <mat-card-footer class="story-date">
+            <p>Created the {{story.updated_date | date}}, last updated the
+                {{story.updated_date|date}}</p>
+        </mat-card-footer>
+        <mat-card-actions class="flex flex-row gap-2">
+            <button mat-raised-button (click)="deleteStory()"><mat-icon>delete</mat-icon> Delete</button>
+            <button mat-raised-button [routerLink]="['story', story.id]"><mat-icon>edit</mat-icon> Edit</button>
+        </mat-card-actions>
+    </mat-card>
+</div>

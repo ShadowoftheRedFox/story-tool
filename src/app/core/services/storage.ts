@@ -18,7 +18,7 @@ const STORAGE_CONTEXT: StorageContext = (() => {
     factory: () =>
         STORAGE_CONTEXT == StorageContext.WEB ? new LocalStorage() : new ServerStorage(),
 })
-export abstract class Storage {
+export abstract class StorageService {
     public storiesUpdated = new EventEmitter<IStory[]>();
 
     public abstract getStories(): IStory[];
@@ -30,7 +30,7 @@ export abstract class Storage {
     }
 }
 
-class LocalStorage extends Storage {
+class LocalStorage extends StorageService {
     private getKey<T>(key: StorageKey): T | null {
         return localStorage.getItem(key) as T | null;
     }
@@ -82,7 +82,7 @@ class LocalStorage extends Storage {
     }
 }
 
-class ServerStorage extends Storage {
+class ServerStorage extends StorageService {
     public override getStories(): IStory[] {
         return [];
     }
