@@ -1,0 +1,38 @@
+@if (story===undefined) {
+<p>Story not found</p>
+} @else {
+<h1 class="story-name">{{story()?.name}}</h1>
+<p class="story-date">Created the {{story()?.created_date|date}}, last updated the {{story()?.updated_date|date}}</p>
+<div class="story-description">
+    <app-text-editor [show_editor]="false" [show_comment]="false" [show_symbols]="false">
+        <p [innerText]="story()!.description"></p>
+    </app-text-editor>
+</div>
+<div class="characters-preview">
+    @if (story()!.characters.length == 0) {
+    <p>No characters</p>
+    } @else {
+    @for (character of story()!.characters; track character.id) {
+    <!-- TODO show characters notes -->
+    }
+    }
+</div>
+<div class="places-preview">
+    @if (story()!.places.length == 0) {
+    <p>No places</p>
+    } @else {
+    @for (place of story()!.places; track place.id) {
+    <!-- TODO show places notes -->
+    }
+    }
+</div>
+<div class="chapters-preview">
+    @if (story()!.chapters.length == 0) {
+    <p>No chapters</p>
+    } @else {
+    @for (chapter of story()!.chapters; track chapter.order) {
+    <!-- TODO show chapters -->
+    }
+    }
+</div>
+}

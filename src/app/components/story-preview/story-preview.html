@@ -1,0 +1,14 @@
+<app-card-item [is_deletable]="true" [is_editable]="true" [options]="{edit_link:['story', story.id]}"
+    (delete)="deleteStory()">
+    <div class="story-preview">
+        <h1 class="story-name">{{story.name}}</h1>
+        <div class="story-description">
+            <app-read-more>
+                <app-text-editor [show_editor]="false" [show_comment]="false" [show_symbols]="false">
+                    <p [innerText]="story.description"></p>
+                </app-text-editor>
+            </app-read-more>
+        </div>
+        <p class="story-date">{{story.updated_date | date}}</p>
+    </div>
+</app-card-item>

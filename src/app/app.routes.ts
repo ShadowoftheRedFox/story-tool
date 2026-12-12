@@ -1,0 +1,35 @@
+import { Routes } from '@angular/router';
+import { Home } from './pages/home/home';
+import { Story } from './pages/story/story';
+import { Error, ErrorType } from './pages/error/error';
+
+export const SITE_NAME = 'Story tool';
+const SUFFIX = ' - ' + SITE_NAME;
+
+function as(prefix: string): string {
+    return prefix + SUFFIX;
+}
+export const add_title_suffix = as;
+
+export const routes: Routes = [
+    {
+        path: '',
+        component: Home,
+        title: as('Home'),
+    },
+    {
+        // TODO make the ID work
+        // TODO set title to the story name
+        path: 'story/:id',
+        component: Story,
+        title: as('Story'),
+    },
+    {
+        path: '**',
+        component: Error,
+        title: as('404 Not found'),
+        data: {
+            code: ErrorType.NotFound,
+        },
+    },
+];

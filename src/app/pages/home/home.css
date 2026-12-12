@@ -1,0 +1,15 @@
+.home-header {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem
+}
+
+.stories-preview {
+    display: flex;
+    flex-direction: row;
+}
+
+.story-preview {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}

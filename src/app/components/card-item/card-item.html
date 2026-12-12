@@ -1,0 +1,9 @@
+<div class="card-item">
+    <ng-content></ng-content>
+    @if (is_deletable) {
+    <button (click)="on_delete()">Delete</button>
+    }
+    @if (is_editable) {
+    <button (click)="on_edit()">Edit</button>
+    }
+</div>

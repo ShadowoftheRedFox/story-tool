@@ -1,0 +1,8 @@
+<div #content class="content" [class.collapsed]="!expanded" [style.--max-lines]="max_lines">
+    <ng-content />
+</div>
+@if (is_overflowing) {
+<button (click)="toggle()">
+    {{ expanded ? 'Read less' : 'Read more' }}
+</button>
+}

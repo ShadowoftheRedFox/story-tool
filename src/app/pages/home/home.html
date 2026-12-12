@@ -1,0 +1,10 @@
+<div class="home-header">
+    <p i18n>{{stories().length}} {{stories.length <=1 ? "story" :"stories"}} stored {{storageContextDisplay()}}</p>
+            <button (click)="createStory()"><app-icon name="add" />New story</button>
+</div>
+
+<div class="stories-preview">
+    @for (story of stories(); track story.id) {
+    <app-story-preview [story]="story" />
+    }
+</div>
