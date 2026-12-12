@@ -14,6 +14,7 @@
 npm-debug.log
 yarn-error.log
 pnpm-lock.yaml
+pnpm-workspace.yaml
 
 # IDEs and editors
 .idea/
