@@ -1,7 +1,7 @@
 import { Service } from '@angular/core';
 import { IStory } from '../models/story';
 import { environment } from '../../../environments/environment';
-import { Observable, Subject } from 'rxjs';
+import { Subject } from 'rxjs';
 
 enum StorageKey {
     STORY = 'story',
@@ -203,14 +203,15 @@ class LocalStorage extends StorageService {
         if (options.transformBefore !== undefined) {
             data = options.transformBefore(data);
         }
-        // if an ID value is given, it overrides the DB auto increment
-        // so exclude the ID from the data to save
-        const { id: _id, ...dataToSave } = data as T & {
-            id?: IDBValidKey;
-        };
-
         const store = await this.sw(key);
         const transaction = store.transaction;
+
+        // if a field has teh same name as a value from the keyPath
+        // it may override the autoIncrement, so remove them
+        const { ...dataToSave } = data;
+        if (store.autoIncrement && !Array.isArray(store.keyPath) && store.keyPath !== null) {
+            delete (dataToSave as any)[store.keyPath];
+        }
 
         return new Promise<D>((resolve, reject) => {
             const req = store.put(dataToSave);

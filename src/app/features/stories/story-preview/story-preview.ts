@@ -9,7 +9,6 @@ import { RouterLink } from '@angular/router';
 import { DialogService } from '../../../shared/dialog/services/dialog.service';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { cloneJSON } from '../../../../utils/json';
 
 @Component({
     imports: [DatePipe, ReadMore, TextEditor, MatCardModule, RouterLink, MatIcon, MatIconButton],
@@ -24,7 +23,7 @@ export class StoryPreview {
     @Input({ required: true }) story!: IStory;
 
     public duplicate() {
-        const dup = cloneJSON(this.story);
+        const dup = { ...this.story };
         if (dup === undefined) {
             // should not happen
             return;
