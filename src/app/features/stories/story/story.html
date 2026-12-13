@@ -1,4 +1,4 @@
-@if (story===undefined) {
+@if (story()===undefined) {
 <p>Story not found</p>
 } @else {
 <h1 class="story-name">{{story()?.name}}</h1>
@@ -8,30 +8,24 @@
         <p [innerText]="story()!.description"></p>
     </app-text-editor>
 </div>
-<div class="characters-preview">
-    @if (story()!.characters.length == 0) {
-    <p>No characters</p>
-    } @else {
-    @for (character of story()!.characters; track character.id) {
-    <!-- TODO show characters notes -->
-    }
-    }
-</div>
-<div class="places-preview">
-    @if (story()!.places.length == 0) {
-    <p>No places</p>
-    } @else {
-    @for (place of story()!.places; track place.id) {
-    <!-- TODO show places notes -->
-    }
-    }
-</div>
 <div class="chapters-preview">
     @if (story()!.chapters.length == 0) {
     <p>No chapters</p>
     } @else {
     @for (chapter of story()!.chapters; track chapter.order) {
     <!-- TODO show chapters -->
+    }
+    }
+</div>
+<div class="story-notes">
+    @if (getNotes().length == 0) {
+    <p>No notes</p>
+    }@else {
+    @for (note of getNotes(); track $index) {
+    <div class="story-note">
+        <p class="story-note-name">Note <strong>{{note.name}}</strong></p>
+        <p class="story-note-content">{{note.content}}</p>
+    </div>
     }
     }
 </div>

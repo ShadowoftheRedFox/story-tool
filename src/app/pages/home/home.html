@@ -3,7 +3,7 @@
             <button (click)="createStory()"><mat-icon>add</mat-icon>New story</button>
 </div>
 
-<div class="stories-preview">
+<div class="stories-preview p-4 gap-4 flex flex-row flex-wrap justify-center-safe content-start items-start">
     @for (story of stories(); track story.id) {
     <app-story-preview [story]="story" />
     }

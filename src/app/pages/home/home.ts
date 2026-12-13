@@ -2,7 +2,7 @@ import { AfterViewInit, Component, inject, signal, WritableSignal } from '@angul
 import { DATE_PIPE_DEFAULT_OPTIONS } from '@angular/common';
 import { StoryPreview } from '../../features/stories/story-preview/story-preview';
 import { MatIcon } from '@angular/material/icon';
-import { IStory } from '../../core/models/data';
+import { IStory } from '../../core/models/story';
 import { StorageService, StorageContext } from '../../core/services/storage';
 
 @Component({
@@ -18,29 +18,34 @@ export class Home implements AfterViewInit {
     public stories: WritableSignal<IStory[]> = signal<IStory[]>([]);
 
     constructor() {
-        this.storage.storiesUpdated.subscribe((stories) => {
-            this.stories.set(stories);
+        this.storage.storiesUpdated.subscribe(() => {
+            this.getStories();
+        });
+    }
+
+    private getStories() {
+        this.storage.getStories().then((s) => {
+            this.stories.set(s);
         });
     }
 
     ngAfterViewInit(): void {
-        this.stories.set(this.storage.getStories());
+        this.getStories();
     }
 
     public storageContextDisplay(): string {
         return this.storage.context == StorageContext.WEB ? 'locally' : 'online';
     }
 
-    public createStory() {
-        this.storage.saveStory({
-            id: 0,
+    public async createStory() {
+        await this.storage.saveStory({
+            id: -1,
             name: 'Test',
-            description: 'Test story\nL1\nL2\nL3\nL4\nEnd',
-            created_date: Date.now(),
-            updated_date: Date.now(),
+            description: '# Test story\n*L1*\nL2\nL3\nL4\n**End**',
+            created_date: 0,
+            updated_date: 0,
+            notes: { characters: [], places: [] },
             chapters: [],
-            characters: [],
-            places: [],
         });
     }
 }

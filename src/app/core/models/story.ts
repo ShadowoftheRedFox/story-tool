@@ -7,16 +7,12 @@ export interface IChapter {
 export interface IDescribeable {
     id: number;
     name: string;
-    fields: { [key: string]: string };
+    notes: { [key: string]: unknown };
 }
-
-export interface ICharacter extends IDescribeable {}
-
-export interface IPlace extends IDescribeable {}
 
 // TODO tags
 
-export interface IStory {
+export interface IStory extends IDescribeable {
     id: number;
     name: string;
     description: string;
@@ -24,6 +20,6 @@ export interface IStory {
     updated_date: number;
 
     chapters: IChapter[];
-    characters: ICharacter[];
-    places: IPlace[];
+
+    notes: {};
 }
