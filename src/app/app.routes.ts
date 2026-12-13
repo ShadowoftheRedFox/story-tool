@@ -2,8 +2,9 @@ import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { Error, ErrorType } from './pages/error/error';
 import { Story } from './features/stories/story/story';
+import { environment } from '../environments/environment';
 
-export const SITE_NAME = 'Story tool';
+export const SITE_NAME = environment.SITE_TITLE_NAME;
 const SUFFIX = ' - ' + SITE_NAME;
 
 function as(prefix: string): string {
